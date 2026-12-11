@@ -1,54 +1,58 @@
-# Web Application Security Testing
+# Web Application Security Labs
 
-## Overview
+Hands-on practice finding common web application vulnerabilities using Burp Suite, PortSwigger Web Security Academy labs and Hacker101 CTF challenges.
 
-This project covers hands-on web application security testing through three practical labs. The testing focused on identifying common web vulnerabilities using Burp Suite to intercept and analyze HTTP requests and responses.
+## Goal
 
-## Objectives
+Learn how common web vulnerabilities work, how to find them, and how they can be prevented.
 
-- Understand how common web application vulnerabilities work.
-- Inspect HTTP requests and responses using Burp Suite.
-- Identify weaknesses in application input handling and access controls.
-- Document the testing process and observed results.
+## What I Did
 
-## Vulnerabilities Tested
+- Completed PortSwigger Web Security Academy labs on:
+  - SQL injection
+  - File path traversal
+  - Access control vulnerabilities
+- Used Burp Suite to intercept, inspect and modify HTTP requests and responses.
+- Practised identifying vulnerabilities in authorized lab environments.
+- Completed Hacker101 CTF challenges.
 
-### 1. SQL Injection (SQLi)
+## Topics Covered
 
-Tested SQL injection scenarios to understand how vulnerable application inputs can affect database queries and potentially expose information.
+### SQL Injection
 
-### 2. File Path Traversal
+Inserting SQL into user input to change how the application queries its database. This can expose or change data the user should not have access to.
 
-Tested file path traversal scenarios to understand how manipulated file paths can allow unauthorized access to files on a server.
+Prevention: parameterized queries, input validation, least-privilege database accounts.
 
-### 3. Access Control Vulnerabilities
+### File Path Traversal
 
-Investigated access control weaknesses to understand how applications may allow users to access resources or information they are not authorized to view.
+Using sequences like `../` in file paths to read files outside the folder the application intended.
 
-## Tools and Platforms
+Prevention: avoid passing user input to file system calls, validate and normalize paths, use an allow list of files.
+
+### Access Control Vulnerabilities
+
+Accessing pages, data or functions that should be restricted, for example by changing an ID in the URL or calling an admin function as a normal user.
+
+Prevention: enforce access checks on the server for every request, deny by default.
+
+## Tools Used
 
 - Burp Suite
 - PortSwigger Web Security Academy
-- Web browser
-- HTTP request and response inspection
+- Hacker101 CTF
 
-## Work Performed
+## Repository Contents
 
-- Completed three web security testing labs.
-- Intercepted and inspected HTTP requests using Burp Suite.
-- Analyzed server responses to understand application behaviour.
-- Tested different inputs and request parameters.
-- Investigated SQL injection, file path traversal, and access control vulnerabilities.
-- Captured screenshots to document the testing process and results.
+- report/ - Screenshots of successfully completing each lab and the approach used to solve it
 
-## Key Takeaways
+## What I Learned
 
-- How to intercept and analyze HTTP traffic.
-- How SQL injection vulnerabilities can affect web applications.
-- How file path traversal can expose restricted files.
-- Why proper access control is important.
-- How Burp Suite can be used during web application security testing.
+- How to use Burp Suite Proxy and Repeater to test web requests
+- How these vulnerabilities look in real HTTP traffic
+- Why server-side validation and access checks are needed
+- How to think like an attacker to find weak points in an application
 
 ## Note
 
-All testing was performed in authorized practice environments. The project is intended for learning and demonstrating basic web application security testing techniques.
+All testing was done only on intentionally vulnerable labs and CTF platforms made for practice. Do not test websites or applications without permission.
