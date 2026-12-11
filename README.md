@@ -26,7 +26,7 @@ Prevention: parameterized queries, input validation, least-privilege database ac
 
 ### File Path Traversal
 
-Using sequences like `../` in file paths to read files outside the folder the application intended.
+Using sequences like ../ in file paths to read files outside the folder the application intended.
 
 Prevention: avoid passing user input to file system calls, validate and normalize paths, use an allow list of files.
 
